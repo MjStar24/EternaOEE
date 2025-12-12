@@ -1,0 +1,45 @@
+{
+    "name": "order-execution-engine",
+    "version": "1.0.0",
+    "description": "Market Order Execution Engine with DEX routing",
+    "type": "module",
+    "main": "dist/index.js",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:coverage": "jest --coverage",
+        "lint": "eslint src --ext .ts",
+        "format": "prettier --write src",
+        "typecheck": "tsc --noEmit",
+        "db:migrate": "typeorm migration:run -d src/database/connection.ts",
+        "db:reset": "typeorm schema:drop -d src/database/connection.ts && npm run db:migrate"
+    },
+    "dependencies": {
+        "@fastify/cors": "*",
+        "@fastify/websocket": "*",
+        "bullmq": "*",
+        "dotenv": "*",
+        "fastify": "*",
+        "pino": "*",
+        "pino-pretty": "*",
+        "redis": "*",
+        "reflect-metadata": "^0.2.2",
+        "typeorm": "*",
+        "uuid": "*"
+    },
+    "devDependencies": {
+        "@types/jest": "*",
+        "@types/node": "*",
+        "@typescript-eslint/eslint-plugin": "*",
+        "@typescript-eslint/parser": "*",
+        "eslint": "*",
+        "jest": "*",
+        "prettier": "*",
+        "ts-jest": "*",
+        "tsx": "*",
+        "typescript": "*"
+    }
+}
